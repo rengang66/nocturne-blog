@@ -1,0 +1,113 @@
+<%- include('partials/head', { bodyClass: 'page-home' }) %>
+
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow mono"><span class="pulse"></span>// 记录工程细节</p>
+    <h1 class="hero-title">
+      构建、拆解、<span class="grad">记录</span>。
+    </h1>
+    <p class="hero-sub"><%= site.site_description %></p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#latest">浏览文章</a>
+      <a class="btn btn-ghost" href="/feed.xml">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/>
+        </svg>
+        订阅 RSS
+      </a>
+    </div>
+    <dl class="hero-stats">
+      <div><dt>文章</dt><dd><%= stats.posts %></dd></div>
+      <div><dt>标签</dt><dd><%= stats.tags %></dd></div>
+      <div><dt>累计阅读</dt><dd><%= h.numeric(stats.views) %></dd></div>
+      <div><dt>最后更新</dt><dd class="small"><%= h.fmtShort(stats.latest) %></dd></div>
+    </dl>
+  </div>
+
+  <aside class="hero-panel" aria-label="站点信息">
+    <div class="panel-term">
+      <div class="term-bar">
+        <span class="code-dots"><i></i><i></i><i></i></span>
+        <span class="mono">~/nocturne · zsh</span>
+      </div>
+      <pre class="term-body"><span class="c-prompt">$</span> whoami
+<span class="c-out"><%= site.author_name %> — <%= site.author_bio %></span>
+<span class="c-prompt">$</span> cat focus.txt
+<span class="c-out">工程实践 / 架构取舍 / 前端渲染 / AI 工具链</span>
+<span class="c-prompt">$</span> ls tags/
+<span class="c-out"><%= tags.map(function (t) { return t.name; }).join('  ') %></span>
+<span class="c-prompt">$</span> <span class="caret"></span></pre>
+    </div>
+  </aside>
+</section>
+
+<% if (featured) { %>
+<section class="spotlight">
+  <div class="section-head">
+    <h2 class="section-title"><span class="mono">01</span> 置顶精读</h2>
+    <a class="section-link mono" href="/archive">全部文章 →</a>
+  </div>
+
+  <a class="feature" href="/post/<%= featured.slug %>">
+    <div class="feature-cover">
+      <img src="<%= featured.cover %>" alt="" width="1200" height="630">
+    </div>
+    <div class="feature-body">
+      <div class="tag-row">
+        <% featured.tags.forEach(function (tag) { %>
+          <span class="tag">#<%= tag.name %></span>
+        <% }); %>
+      </div>
+      <h3><%= featured.title %></h3>
+      <p><%= featured.excerpt %></p>
+      <div class="feature-foot mono">
+        <time datetime="<%= featured.published_at %>"><%= h.fmtDate(featured.published_at) %></time>
+        <span class="sep">/</span>
+        <span><%= featured.reading_min %> 分钟</span>
+        <span class="sep">/</span>
+        <span><%= h.numeric(featured.views) %> 次阅读</span>
+        <span class="feature-cta">开始阅读 →</span>
+      </div>
+    </div>
+  </a>
+</section>
+<% } %>
+
+<section class="latest" id="latest">
+  <div class="section-head">
+    <h2 class="section-title"><span class="mono">02</span> 最新文章</h2>
+    <span class="section-meta mono"><%= total %> 篇</span>
+  </div>
+
+  <% if (posts.length === 0) { %>
+    <p class="empty">还没有文章，去后台写第一篇吧。</p>
+  <% } else { %>
+    <div class="grid">
+      <% posts.forEach(function (post) { %>
+        <%- include('partials/post-card', { post: post }) %>
+      <% }); %>
+    </div>
+  <% } %>
+
+  <% if (totalPages > 1) { %>
+    <nav class="pager" aria-label="分页">
+      <% if (page > 1) { %><a class="pager-btn mono" href="/?page=<%= page - 1 %>">← 上一页</a><% } else { %><span class="pager-btn is-disabled mono">← 上一页</span><% } %>
+      <span class="pager-now mono"><%= page %> / <%= totalPages %></span>
+      <% if (page < totalPages) { %><a class="pager-btn mono" href="/?page=<%= page + 1 %>">下一页 →</a><% } else { %><span class="pager-btn is-disabled mono">下一页 →</span><% } %>
+    </nav>
+  <% } %>
+</section>
+
+<section class="tag-strip">
+  <div class="section-head">
+    <h2 class="section-title"><span class="mono">03</span> 按标签读</h2>
+    <a class="section-link mono" href="/tags">全部标签 →</a>
+  </div>
+  <div class="tag-cloud">
+    <% tags.forEach(function (tag) { %>
+      <a class="tag tag-lg" href="/tags/<%= tag.slug %>">#<%= tag.name %><span class="tag-count mono"><%= tag.count %></span></a>
+    <% }); %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

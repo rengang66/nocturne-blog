@@ -1,0 +1,27 @@
+<%- include('partials/head', { bodyClass: 'page-search' }) %>
+
+<header class="page-head">
+  <p class="eyebrow mono"><span class="pulse"></span>// SEARCH</p>
+  <h1 class="page-title">搜索</h1>
+  <form class="search-form" action="/search" method="get">
+    <input type="search" name="q" value="<%= q %>" placeholder="输入标题、标签或正文里的词…" autofocus aria-label="搜索关键字">
+    <button class="btn btn-primary" type="submit">搜索</button>
+  </form>
+  <% if (q) { %>
+    <p class="page-sub">「<strong><%= q %></strong>」命中 <strong><%= total %></strong> 篇</p>
+  <% } %>
+</header>
+
+<% if (q && posts.length === 0) { %>
+  <p class="empty">没有找到相关文章，换个关键词试试。</p>
+<% } %>
+
+<% if (posts.length) { %>
+  <div class="grid">
+    <% posts.forEach(function (post) { %>
+      <%- include('partials/post-card', { post: post }) %>
+    <% }); %>
+  </div>
+<% } %>
+
+<%- include('partials/footer') %>

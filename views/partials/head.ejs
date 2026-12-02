@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= pageTitle ? pageTitle + ' · ' + site.site_title : site.site_title + ' — ' + site.site_subtitle %></title>
+  <meta name="description" content="<%= description || site.site_description %>">
+  <meta name="keywords" content="<%= site.site_keywords %>">
+  <meta name="author" content="<%= site.author_name %>">
+  <meta name="theme-color" content="#080a0f">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="<%= site.site_title %>">
+  <meta property="og:title" content="<%= pageTitle || site.site_title %>">
+  <meta property="og:description" content="<%= description || site.site_description %>">
+  <% if (typeof ogImage !== 'undefined' && ogImage) { %><meta property="og:image" content="<%= ogImage %>"><% } %>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="alternate" type="application/rss+xml" title="<%= site.site_title %> RSS" href="/feed.xml">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0f16'/%3E%3Cpath d='M9 22V10l14 12V10' stroke='%2335e0d6' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body class="<%= typeof bodyClass !== 'undefined' ? bodyClass : '' %>">
+  <div class="bg-aura" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-head">
+    <div class="shell head-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">N</span>
+        <span class="brand-text">
+          <strong><%= site.site_title %></strong>
+          <em><%= site.site_subtitle %></em>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="主导航">
+        <% nav.forEach(function (item) { %>
+          <a href="<%= item.href %>" class="<%= (item.href === '/' ? currentPath === '/' : currentPath.indexOf(item.href) === 0) ? 'is-active' : '' %>"><%= item.label %></a>
+        <% }); %>
+      </nav>
+
+      <div class="head-tools">
+        <form class="head-search" action="/search" method="get" role="search">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path>
+          </svg>
+          <input type="search" name="q" placeholder="搜索文章" aria-label="搜索文章" value="<%= query.q || '' %>">
+        </form>
+        <% if (user) { %>
+          <a class="btn btn-ghost btn-sm" href="/admin">后台</a>
+        <% } else { %>
+          <a class="btn btn-ghost btn-sm" href="/admin/login">登录</a>
+        <% } %>
+      </div>
+
+      <button class="nav-toggle" type="button" aria-label="展开导航" data-nav-toggle>
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="shell main">

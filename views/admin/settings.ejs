@@ -1,0 +1,60 @@
+<%- include('../partials/admin-head', { bodyClass: 'admin-settings' }) %>
+
+<% if (ok) { %><div class="alert alert-ok"><%= ok %></div><% } %>
+
+<div class="admin-bar">
+  <h1 class="admin-title">站点设置</h1>
+</div>
+
+<section class="panel">
+  <h2>基本信息</h2>
+  <p class="panel-sub">标题、描述与作者信息会出现在页头、页脚、SEO 标签与 RSS 中。</p>
+  <form action="/admin/settings/site" method="post" class="form form-grid">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <label class="field">
+      <span>站点标题</span>
+      <input type="text" name="site_title" value="<%= site.site_title %>" required>
+    </label>
+    <label class="field">
+      <span>副标题</span>
+      <input type="text" name="site_subtitle" value="<%= site.site_subtitle %>">
+    </label>
+    <label class="field field-wide">
+      <span>站点描述（SEO description）</span>
+      <textarea name="site_description" rows="2"><%= site.site_description %></textarea>
+    </label>
+    <label class="field field-wide">
+      <span>关键词（逗号分隔）</span>
+      <input type="text" name="site_keywords" value="<%= site.site_keywords %>">
+    </label>
+    <label class="field">
+      <span>作者名</span>
+      <input type="text" name="author_name" value="<%= site.author_name %>">
+    </label>
+    <label class="field">
+      <span>联系邮箱</span>
+      <input type="email" name="author_email" value="<%= site.author_email %>">
+    </label>
+    <label class="field field-wide">
+      <span>作者简介</span>
+      <textarea name="author_bio" rows="2"><%= site.author_bio %></textarea>
+    </label>
+    <label class="field field-wide">
+      <span>GitHub 链接</span>
+      <input type="url" name="author_github" value="<%= site.author_github %>">
+    </label>
+    <div class="field-wide"><button class="btn btn-primary" type="submit">保存站点信息</button></div>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>关于页面</h2>
+  <p class="panel-sub">使用 Markdown 编写，支持代码块、表格与引用。</p>
+  <form action="/admin/settings/about" method="post" class="form">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <textarea class="editor-body editor-body-plain" name="about_content" rows="20" spellcheck="false"><%= aboutContent %></textarea>
+    <div class="panel-actions"><button class="btn btn-primary" type="submit">保存关于页面</button></div>
+  </form>
+</section>
+
+<%- include('../partials/admin-foot') %>

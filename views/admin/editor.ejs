@@ -1,0 +1,101 @@
+<%- include('../partials/admin-head', { bodyClass: 'admin-editor' }) %>
+
+<% if (error) { %><div class="alert alert-err"><%= error %></div><% } %>
+
+<form class="editor" method="post"
+      action="<%= post && post.id ? '/admin/posts/' + post.id : '/admin/posts' %>"
+      data-editor
+      data-preview-url="/admin/preview">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+
+  <div class="editor-bar">
+    <h1 class="admin-title"><%= post && post.id ? '编辑文章' : '写新文章' %></h1>
+    <div class="editor-bar-actions">
+      <a class="btn btn-ghost btn-sm" href="/admin">取消</a>
+      <button class="btn btn-primary btn-sm" type="submit">保存</button>
+    </div>
+  </div>
+
+  <div class="editor-grid">
+    <div class="editor-main">
+      <input class="editor-title" type="text" name="title" placeholder="文章标题"
+             value="<%= post ? post.title : '' %>" required autofocus>
+
+      <div class="editor-toolbar" role="toolbar" aria-label="Markdown 工具栏">
+        <button type="button" data-md="h2" title="二级标题">H2</button>
+        <button type="button" data-md="h3" title="三级标题">H3</button>
+        <button type="button" data-md="bold" title="加粗"><strong>B</strong></button>
+        <button type="button" data-md="italic" title="斜体"><em>I</em></button>
+        <button type="button" data-md="code" title="行内代码">&lt;/&gt;</button>
+        <button type="button" data-md="quote" title="引用">❝</button>
+        <button type="button" data-md="ul" title="列表">≡</button>
+        <button type="button" data-md="link" title="链接">🔗</button>
+        <span class="tb-sep"></span>
+        <button type="button" data-upload-image title="上传图片">图片</button>
+        <button type="button" data-toggle-preview>预览</button>
+        <span class="tb-hint mono">支持 Markdown · Ctrl/⌘ + S 保存</span>
+      </div>
+
+      <textarea class="editor-body" name="content" rows="24" spellcheck="false"
+                placeholder="# 从这里开始写…"><%= post ? post.content : '' %></textarea>
+
+      <div class="editor-preview" data-preview hidden>
+        <div class="prose" data-preview-body></div>
+      </div>
+    </div>
+
+    <aside class="editor-side">
+      <div class="side-block">
+        <label class="field">
+          <span>状态</span>
+          <select name="status">
+            <option value="draft" <%= post && post.status === 'draft' ? 'selected' : '' %>>草稿（不公开）</option>
+            <option value="published" <%= post && post.status === 'published' ? 'selected' : (!post ? 'selected' : '') %>>已发布</option>
+          </select>
+        </label>
+
+        <label class="check">
+          <input type="checkbox" name="featured" <%= post && post.featured ? 'checked' : '' %>>
+          <span>设为置顶（首页精读位）</span>
+        </label>
+      </div>
+
+      <div class="side-block">
+        <label class="field">
+          <span>Slug（URL 标识）</span>
+          <input type="text" name="slug" placeholder="留空自动生成" value="<%= post ? post.slug : '' %>">
+        </label>
+        <label class="field">
+          <span>标签（逗号分隔）</span>
+          <input type="text" name="tags" placeholder="Node.js, 前端, 架构" value="<%= tagText %>">
+        </label>
+        <label class="field">
+          <span>摘要</span>
+          <textarea name="excerpt" rows="3" placeholder="留空自动从正文截取"><%= post ? post.excerpt : '' %></textarea>
+        </label>
+      </div>
+
+      <div class="side-block">
+        <label class="field">
+          <span>封面图</span>
+          <input type="text" name="cover" placeholder="/uploads/cover.jpg" value="<%= post ? post.cover : '' %>" data-cover-input>
+        </label>
+        <div class="cover-preview" data-cover-preview>
+          <% if (post && post.cover) { %><img src="<%= post.cover %>" alt="封面预览"><% } else { %><span class="mono">暂无封面</span><% } %>
+        </div>
+        <button class="btn btn-ghost btn-sm btn-block" type="button" data-upload-cover>上传封面</button>
+      </div>
+
+      <% if (post && post.id) { %>
+        <div class="side-block side-meta mono">
+          <div><span>创建</span><%= h.fmtShort(post.created_at) %></div>
+          <div><span>更新</span><%= h.fmtShort(post.updated_at) %></div>
+          <div><span>浏览</span><%= post.views %></div>
+          <div><span>时长</span><%= post.reading_min %> 分钟</div>
+        </div>
+      <% } %>
+    </aside>
+  </div>
+</form>
+
+<%- include('../partials/admin-foot', { editorMode: true }) %>

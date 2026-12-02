@@ -1,0 +1,29 @@
+<%- include('partials/head', { bodyClass: 'page-archive' }) %>
+
+<header class="page-head">
+  <p class="eyebrow mono"><span class="pulse"></span>// ARCHIVE</p>
+  <h1 class="page-title">归档</h1>
+  <p class="page-sub">按时间倒序排列的全部文章，共 <strong><%= total %></strong> 篇。</p>
+</header>
+
+<div class="archive">
+  <% groups.forEach(function (group) { %>
+    <section class="archive-year">
+      <h2 class="year mono"><%= group.year %><span><%= group.posts.length %> 篇</span></h2>
+      <ul class="archive-list">
+        <% group.posts.forEach(function (post) { %>
+          <li>
+            <a href="/post/<%= post.slug %>">
+              <time class="mono"><%= h.fmtShort(post.published_at) %></time>
+              <span class="archive-title"><%= post.title %></span>
+              <span class="archive-tags mono"><%= post.tags.map(function (t) { return t.name; }).join(' · ') %></span>
+              <span class="archive-arrow">→</span>
+            </a>
+          </li>
+        <% }); %>
+      </ul>
+    </section>
+  <% }); %>
+</div>
+
+<%- include('partials/footer') %>

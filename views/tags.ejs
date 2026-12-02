@@ -1,0 +1,33 @@
+<%- include('partials/head', { bodyClass: 'page-tags' }) %>
+
+<header class="page-head">
+  <p class="eyebrow mono"><span class="pulse"></span>// TAGS</p>
+  <h1 class="page-title">标签</h1>
+  <p class="page-sub"><strong><%= tags.length %></strong> 个标签，覆盖 <strong><%= totalPosts %></strong> 篇文章。</p>
+</header>
+
+<div class="tag-cloud tag-cloud-page">
+  <% tags.forEach(function (tag, i) { %>
+    <a class="tag tag-scale" style="--w: <%= (0.55 + (tag.count / max) * 0.45).toFixed(2) %>" href="/tags/<%= tag.slug %>">
+      #<%= tag.name %>
+      <span class="tag-count mono"><%= tag.count %></span>
+    </a>
+  <% }); %>
+</div>
+
+<section class="latest">
+  <div class="section-head">
+    <h2 class="section-title"><span class="mono">//</span> 按标签浏览</h2>
+  </div>
+  <div class="tag-index">
+    <% tags.forEach(function (tag) { %>
+      <a class="tag-index-item" href="/tags/<%= tag.slug %>">
+        <span class="tag-index-name">#<%= tag.name %></span>
+        <span class="tag-index-bar"><i style="width: <%= Math.round((tag.count / max) * 100) %>%"></i></span>
+        <span class="tag-index-count mono"><%= tag.count %></span>
+      </a>
+    <% }); %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

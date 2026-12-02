@@ -1,0 +1,87 @@
+<%- include('partials/head', { bodyClass: 'page-post' }) %>
+
+<div class="read-progress" aria-hidden="true"><span data-progress></span></div>
+
+<article class="post">
+  <header class="post-head">
+    <div class="tag-row">
+      <% post.tags.forEach(function (tag) { %>
+        <a class="tag" href="/tags/<%= tag.slug %>">#<%= tag.name %></a>
+      <% }); %>
+    </div>
+    <h1 class="post-title"><%= post.title %></h1>
+    <% if (post.excerpt) { %><p class="post-lead"><%= post.excerpt %></p><% } %>
+    <div class="post-meta mono">
+      <span><%= h.fmtDate(post.published_at) %></span>
+      <span class="sep">·</span>
+      <span><%= post.reading_min %> 分钟阅读</span>
+      <span class="sep">·</span>
+      <span><%= h.numeric(post.views) %> 次浏览</span>
+    </div>
+  </header>
+
+  <% if (post.cover) { %>
+    <figure class="post-cover">
+      <img src="<%= post.cover %>" alt="<%= post.title %> 的封面" width="1200" height="630">
+    </figure>
+  <% } %>
+
+  <div class="post-layout">
+    <div class="prose" data-article>
+      <%- html %>
+    </div>
+
+    <% if (toc.length > 1) { %>
+      <aside class="post-aside">
+        <nav class="toc" aria-label="目录">
+          <p class="toc-title mono">目录 / CONTENTS</p>
+          <ol>
+            <% toc.forEach(function (item) { %>
+              <li><a href="#<%= item.id %>" data-toc-link><%= item.text %></a></li>
+            <% }); %>
+          </ol>
+          <a class="toc-top mono" href="#" data-back-top>↑ 回到顶部</a>
+        </nav>
+      </aside>
+    <% } %>
+  </div>
+
+  <footer class="post-foot">
+    <div class="post-share">
+      <span class="mono">觉得有用？</span>
+      <button class="btn btn-ghost btn-sm" type="button" data-copy-url>复制链接</button>
+      <a class="btn btn-ghost btn-sm" href="mailto:?subject=<%= encodeURIComponent(post.title) %>&body=<%= encodeURIComponent(post.title) %>" data-share-mail>邮件分享</a>
+    </div>
+
+    <div class="post-nav">
+      <% if (prev) { %>
+        <a class="post-nav-item prev" href="/post/<%= prev.slug %>">
+          <span class="mono">← 上一篇</span>
+          <strong><%= prev.title %></strong>
+        </a>
+      <% } else { %><span></span><% } %>
+      <% if (next) { %>
+        <a class="post-nav-item next" href="/post/<%= next.slug %>">
+          <span class="mono">下一篇 →</span>
+          <strong><%= next.title %></strong>
+        </a>
+      <% } %>
+    </div>
+  </footer>
+</article>
+
+<% if (related.length) { %>
+<section class="related">
+  <div class="section-head">
+    <h2 class="section-title"><span class="mono">//</span> 相关阅读</h2>
+    <a class="section-link mono" href="/archive">全部文章 →</a>
+  </div>
+  <div class="grid">
+    <% related.forEach(function (item) { %>
+      <%- include('partials/post-card', { post: item }) %>
+    <% }); %>
+  </div>
+</section>
+<% } %>
+
+<%- include('partials/footer') %>

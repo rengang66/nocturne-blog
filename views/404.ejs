@@ -1,0 +1,14 @@
+<%- include('partials/head', { bodyClass: 'page-404', description: description }) %>
+
+<section class="notfound">
+  <p class="eyebrow mono"><span class="pulse"></span>// <%= typeof errorMode !== 'undefined' && errorMode ? 'ERROR 500' : 'ERROR 404' %></p>
+  <h1 class="nf-code mono"><%= typeof errorMode !== 'undefined' && errorMode ? '500' : '404' %></h1>
+  <h2><%= pageTitle %></h2>
+  <p><%= description %></p>
+  <div class="nf-actions">
+    <a class="btn btn-primary" href="/">回到首页</a>
+    <a class="btn btn-ghost" href="/archive">看看归档</a>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

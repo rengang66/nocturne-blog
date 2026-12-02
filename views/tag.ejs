@@ -1,0 +1,27 @@
+<%- include('partials/head', { bodyClass: 'page-tag' }) %>
+
+<header class="page-head">
+  <p class="eyebrow mono"><span class="pulse"></span>// TAG</p>
+  <h1 class="page-title"><span class="hash">#</span><%= tag.name %></h1>
+  <p class="page-sub">该标签下共 <strong><%= total %></strong> 篇文章 · <a class="inline-link mono" href="/tags">全部标签</a></p>
+</header>
+
+<% if (posts.length === 0) { %>
+  <p class="empty">这个标签下还没有文章。</p>
+<% } else { %>
+  <div class="grid">
+    <% posts.forEach(function (post) { %>
+      <%- include('partials/post-card', { post: post }) %>
+    <% }); %>
+  </div>
+<% } %>
+
+<% if (totalPages > 1) { %>
+  <nav class="pager" aria-label="分页">
+    <% if (page > 1) { %><a class="pager-btn mono" href="<%= paginationBase %>?page=<%= page - 1 %>">← 上一页</a><% } else { %><span class="pager-btn is-disabled mono">← 上一页</span><% } %>
+    <span class="pager-now mono"><%= page %> / <%= totalPages %></span>
+    <% if (page < totalPages) { %><a class="pager-btn mono" href="<%= paginationBase %>?page=<%= page + 1 %>">下一页 →</a><% } else { %><span class="pager-btn is-disabled mono">下一页 →</span><% } %>
+  </nav>
+<% } %>
+
+<%- include('partials/footer') %>

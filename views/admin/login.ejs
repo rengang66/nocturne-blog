@@ -1,0 +1,30 @@
+<%- include('../partials/admin-head', { bodyClass: 'admin-login' }) %>
+
+<section class="login-wrap">
+  <div class="login-card">
+    <p class="eyebrow mono"><span class="pulse"></span>// ADMIN ACCESS</p>
+    <h1>登录后台</h1>
+    <p class="login-sub">仅站长可写文章。访客无需登录即可阅读全部内容。</p>
+
+    <% if (error) { %><div class="alert alert-err"><%= error %></div><% } %>
+    <% if (locked) { %><div class="alert alert-err">尝试次数过多，请 10 分钟后再试。</div><% } %>
+    <% if (query.changed === '1') { %><div class="alert alert-ok">密码已更新，请用新密码重新登录。</div><% } %>
+
+    <form action="/admin/login" method="post" class="form">
+      <input type="hidden" name="next" value="<%= next %>">
+      <label class="field">
+        <span>用户名</span>
+        <input type="text" name="username" autocomplete="username" required autofocus>
+      </label>
+      <label class="field">
+        <span>密码</span>
+        <input type="password" name="password" autocomplete="current-password" required>
+      </label>
+      <button class="btn btn-primary btn-block" type="submit">进入控制台</button>
+    </form>
+
+    <p class="login-hint mono">首次使用请查看项目 README 中的默认账号</p>
+  </div>
+</section>
+
+<%- include('../partials/admin-foot') %>

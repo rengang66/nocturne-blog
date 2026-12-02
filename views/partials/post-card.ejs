@@ -1,0 +1,25 @@
+<article class="card">
+  <a class="card-cover" href="/post/<%= post.slug %>" tabindex="-1" aria-hidden="true">
+    <% if (post.cover) { %>
+      <img src="<%= post.cover %>" alt="" loading="lazy" width="1200" height="630">
+    <% } %>
+    <span class="card-lang mono"><%= post.reading_min %> MIN</span>
+  </a>
+  <div class="card-body">
+    <div class="card-meta mono">
+      <time datetime="<%= post.published_at %>"><%= h.fmtShort(post.published_at) %></time>
+      <span class="sep">/</span>
+      <span><%= post.reading_min %> 分钟阅读</span>
+    </div>
+    <h3 class="card-title"><a href="/post/<%= post.slug %>"><%= post.title %></a></h3>
+    <p class="card-excerpt"><%= post.excerpt %></p>
+    <div class="card-foot">
+      <div class="tag-row">
+        <% post.tags.slice(0, 3).forEach(function (tag) { %>
+          <a class="tag" href="/tags/<%= tag.slug %>">#<%= tag.name %></a>
+        <% }); %>
+      </div>
+      <a class="card-more mono" href="/post/<%= post.slug %>">阅读 →</a>
+    </div>
+  </div>
+</article>
